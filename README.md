@@ -1,5 +1,7 @@
 # Dualtype Voxel
 
+After downloading and extracting the repository, open the [new workspace](studio/index.html) in your browser. Pair two characters, switch to the solid view and check both projections. The [original interface](index.html) and [architecture diagram](studio/architecture.html) also open locally.
+
 **Two inscriptions, one immutable set of cubes.** Build an orthographic voxel wordmark for a homepage, a personal card or a geometry lesson. The editor runs locally with no dependencies.
 
 ![dualtype-voxel in the browser](docs/preview.jpg)

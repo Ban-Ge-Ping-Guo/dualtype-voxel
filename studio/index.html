@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双面字雕</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5eddd;background:#090a0d;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+button,input{background:none;color:inherit;cursor:pointer;font:inherit;border:0;padding:0}button:hover,.on{color:#ffd38d}button:disabled{opacity:.36}main{display:flex;flex-direction:column;min-height:600px;height:100dvh}
+header,nav,footer,.bar,.line{display:flex;align-items:center;gap:1.65vw}header{padding:20px 3vw;justify-content:space-between;font-size:14px}
+header b{font-size:18px}small{font:12px Consolas,monospace;color:#dbae70;letter-spacing:.12em}
+section{flex:1;position:relative;min-height:270px;overflow:hidden}canvas,svg{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}svg{pointer-events:none}
+#problem{position:absolute;top:48%;left:5%;right:5%;text-align:center;font-size:20px;color:#ffb891;pointer-events:none}
+.line{justify-content:space-between;border-top:1px solid #ffffff2e;margin:0 3vw;padding:10px 0 7px;color:#cebfa9;font-size:13px}
+#turn{background:#ffd080;color:#211914;font-weight:600;padding:8px 16px}
+footer{align-items:start;display:grid;grid-template-columns:1fr .8fr 1fr;gap:5vw;padding:18px 3vw 30px}
+fieldset{border:0;min-width:0;margin:0;padding:0}.bar{justify-content:space-between;color:#e0d8cb;font-size:14px}
+input[type=text]{border-bottom:1px solid #fff4;text-align:right;width:64%;max-width:13em;cursor:text;font:bold 22px Consolas;text-transform:uppercase;color:#ffda9e}
+.pixels{width:100%;height:clamp(88px,14vh,180px);display:grid;gap:2px;grid-template-rows:repeat(7,1fr);margin-top:12px;touch-action:none}
+.pixels button{background:#302f2c;border-radius:50%;max-height:100%;width:100%;max-width:20px;justify-self:center}
+.pixels button[aria-pressed=true]{background:#ffce81}
+.pixels button:hover{outline:2px solid white}.pixels .bad{outline:1px solid #ed6b42}
+input[type=range]{width:100%;accent-color:#ffca77}
+#center{display:grid;gap:13px;text-align:center;font-size:13px}
+#center output{font:italic 25px Georgia;color:#fcda9d}
+#center p{color:#ada597;margin:0}
+@media(max-width:760px){main{height:auto;min-height:100dvh}header,.line{flex-wrap:wrap;font-size:12px;gap:10px}nav{gap:14px}header small{display:none}footer{grid-template-columns:1fr;gap:12px}#center{grid-row:1;gap:4px}.pixels{height:80px;margin-top:5px}.line span{display:none}section{height:38dvh;flex:none}}
+</style></head>
+<body><main><header><b>✳　双面字雕　<small>TYPE IN SPACE</small></b><nav><button id="dust" class="on">星尘</button><button id="blocks">实体</button></nav><nav><button id="obj">OBJ ↓</button><button id="png">PNG ↓</button><button id="html">交互模型 ↓</button></nav></header><section><canvas id="cloud" aria-label="左右拖动切换投影，滚轮缩放"></canvas><svg viewBox="0 0 960 480" id="solid"></svg><div id="problem"></div></section>
+<div class="line"><span>拖动旋转　/　滚轮缩放</span><nav><button id="turn">转向另一面　↗</button><button id="shuffle">重排方块</button><button id="reset">还原字形</button></nav><b id="count"></b></div>
+<footer><fieldset><label class="bar">正面　0°<input type="text" id="word0" maxlength="10" value="TYPE"></label><div class="pixels" id="grid0"></div></fieldset>
+<div id="center"><div class="bar"><button id="front">正面</button><output id="deg"></output><button id="side">侧面</button></div><input type="range" min="0" max="90" step=".1" value="0" id="angle" aria-label="旋转角度"><p>两面共用同一组方块。<br>可改 1–10 位英文或数字，也可直接涂改圆点。</p></div>
+<fieldset><label class="bar">侧面　90°<input type="text" id="word1" maxlength="10" value="PLAY"></label><div class="pixels" id="grid1"></div></fieldset></footer></main>
+<script src="../core.js"></script><script src="../view.js"></script><script src="app.js"></script></body></html>
